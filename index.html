@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>J&V Importaciones | Super Calculadora Puerta a Puerta</title>
+  <meta name="theme-color" content="#0b1120" />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #131c31;
+      --card-elevated: #19243d;
+      --accent: #f59e0b;
+      --accent-glow: rgba(245, 158, 11, 0.22);
+      --accent-dark: #b45309;
+      --green: #10b981;
+      --green-soft: rgba(16, 185, 129, 0.14);
+      --blue: #38bdf8;
+      --red: #f43f5e;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #26334d;
+    }
+    * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0; padding: 14px; background: radial-gradient(circle at top, #17233d 0%, var(--bg) 65%);
+      color: var(--text); display: flex; justify-content: center; min-height: 100vh;
+    }
+    .app { width: 100%; max-width: 540px; padding-bottom: 30px; }
+
+    /* Header */
+    .header {
+      text-align: center; padding: 14px 12px 16px; margin-bottom: 12px;
+      background: linear-gradient(145deg, #162038, #0f172a);
+      border: 1px solid var(--border); border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+    }
+    .brand-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--accent-glow); border: 1px solid rgba(245, 158, 11, 0.45);
+      color: var(--accent); padding: 4px 12px; border-radius: 999px;
+      font-size: 0.72rem; font-weight: 800; letter-spacing: 0.8px; text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    h1 { font-size: 1.32rem; margin: 2px 0 4px; font-weight: 800; letter-spacing: -0.3px; }
+    .sub { font-size: 0.8rem; color: var(--muted); }
+
+    /* Cards */
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 14px; margin-bottom: 12px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+    }
+    .step-header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .step-title {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 0.86rem; font-weight: 800; text-transform: uppercase;
+      color: var(--accent); letter-spacing: 0.4px;
+    }
+    .step-num {
+      background: var(--accent); color: #0b1120; width: 20px; height: 20px;
+      border-radius: 6px; display: inline-flex; align-items: center; justify-content: center;
+      font-size: 0.75rem; font-weight: 900;
+    }
+
+    /* Grids & Inputs */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+    .mt-8 { margin-top: 8px; }
+    .mt-10 { margin-top: 10px; }
+
+    label { display: block; font-size: 0.75rem; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
+    input, select {
+      width: 100%; padding: 10px 11px; border-radius: 10px;
+      border: 1px solid var(--border); background: #0b1120; color: var(--text);
+      font-size: 0.95rem; font-weight: 600; transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    input:focus, select:focus {
+      outline: none; border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+
+    /* Route Tabs */
+    .route-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-bottom: 10px; }
+    .tab-btn {
+      padding: 10px 8px; border-radius: 10px; border: 1px solid var(--border);
+      background: #0b1120; color: var(--muted); font-weight: 700; cursor: pointer;
+      font-size: 0.8rem; transition: all 0.2s; text-align: center;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--accent), #d97706);
+      color: #0b1120; border-color: var(--accent);
+      box-shadow: 0 4px 12px var(--accent-glow);
+    }
+
+    /* Quick Presets */
+    .preset-bar { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+    .preset-chip {
+      background: var(--card-elevated); border: 1px solid var(--border); color: var(--blue);
+      font-size: 0.72rem; font-weight: 700; padding: 5px 9px; border-radius: 8px; cursor: pointer;
+    }
+    .preset-chip:hover { border-color: var(--blue); }
+
+    /* Visual Weight Bar */
+    .meter-box {
+      background: #0b1120; border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px; margin-top: 10px;
+    }
+    .meter-labels {
+      display: flex; justify-content: space-between; font-size: 0.74rem; margin-bottom: 5px;
+    }
+    .meter-track {
+      height: 8px; background: #1e293b; border-radius: 999px; overflow: hidden; display: flex;
+    }
+    .meter-fill-real { background: var(--blue); height: 100%; transition: width 0.3s; }
+    .meter-fill-vol { background: var(--accent); height: 100%; transition: width 0.3s; }
+
+    /* Results Dashboard */
+    .result-hero {
+      background: linear-gradient(155deg, #064e3b 0%, #0f172a 75%);
+      border: 1.5px solid var(--green); border-radius: 16px; padding: 16px;
+      box-shadow: 0 12px 30px rgba(16, 185, 129, 0.16);
+      margin-bottom: 12px;
+    }
+    .hero-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .hero-label { font-size: 0.76rem; font-weight: 800; color: #a7f3d0; letter-spacing: 0.5px; }
+    .badge {
+      padding: 4px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 800;
+      background: rgba(245, 158, 11, 0.22); color: var(--accent); border: 1px solid rgba(245, 158, 11, 0.4);
+    }
+    .badge.green { background: var(--green-soft); color: #34d399; border-color: rgba(52, 211, 153, 0.4); }
+    .badge.red { background: rgba(244, 63, 94, 0.2); color: #fda4af; border-color: rgba(244, 63, 94, 0.4); }
+
+    .hero-amount {
+      font-size: 2.1rem; font-weight: 900; color: #34d399; margin: 6px 0 2px;
+      letter-spacing: -0.5px;
+    }
+    .hero-sub { font-size: 0.88rem; color: #e2e8f0; font-weight: 600; margin-bottom: 12px; }
+
+    .kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+    .kpi-card {
+      background: rgba(11, 17, 32, 0.65); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 10px; padding: 9px 10px;
+    }
+    .kpi-title { font-size: 0.7rem; color: #94a3b8; text-transform: uppercase; font-weight: 700; }
+    .kpi-val { font-size: 1.05rem; font-weight: 800; color: #fff; margin-top: 2px; }
+    .kpi-val.gold { color: var(--accent); }
+    .kpi-val.mint { color: #34d399; }
+
+    .breakdown {
+      background: rgba(11, 17, 32, 0.55); border-radius: 10px; padding: 10px 12px;
+    }
+    .b-row {
+      display: flex; justify-content: space-between; font-size: 0.82rem;
+      padding: 5px 0; border-bottom: 1px dashed rgba(255,255,255,0.1);
+    }
+    .b-row:last-child { border-bottom: none; }
+    .b-row span:first-child { color: #cbd5e1; }
+    .b-row strong { color: #fff; }
+
+    /* Action Buttons */
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+    .btn-action {
+      padding: 11px; border-radius: 10px; border: none; font-weight: 800;
+      font-size: 0.84rem; cursor: pointer; display: flex; align-items: center;
+      justify-content: center; gap: 6px; transition: transform 0.15s, opacity 0.2s;
+    }
+    .btn-action:active { transform: scale(0.98); }
+    .btn-copy { background: var(--accent); color: #0b1120; }
+    .btn-reset { background: var(--card-elevated); color: var(--text); border: 1px solid var(--border); }
+
+    .toast {
+      position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+      background: #10b981; color: #064e3b; font-weight: 800; font-size: 0.84rem;
+      padding: 10px 18px; border-radius: 999px; box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+      opacity: 0; pointer-events: none; transition: opacity 0.25s; z-index: 99;
+    }
+    .toast.show { opacity: 1; }
+    .footer-note {
+      text-align: center; font-size: 0.74rem; color: var(--muted); margin-top: 10px; line-height: 1.4;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="header">
+      <div class="brand-pill">📦 J&amp;V Importaciones • Puerta a Puerta</div>
+      <h1>Super Calculadora de Flete y Costo Final</h1>
+      <div class="sub">Cotiza China &amp; USA al instante sin abrir tablas de casilleros</div>
+    </div>
+
+    <!-- PASO 1: CASILLERO Y MODALIDAD -->
+    <div class="card">
+      <div class="step-header">
+        <div class="step-title"><span class="step-num">1</span> Ruta y Tarifa del Casillero</div>
+      </div>
+
+      <div class="route-tabs">
+        <button class="tab-btn active" onclick="setRuta('CN_AIR', this)">🇨🇳 China Aéreo</button>
+        <button class="tab-btn" onclick="setRuta('CN_SEA', this)">🇨🇳 China Marítimo</button>
+        <button class="tab-btn" onclick="setRuta('US_AIR', this)">🇺🇸 USA Aéreo (SHEIN)</button>
+        <button class="tab-btn" onclick="setRuta('US_SEA', this)">🇺🇸 USA Marítimo</button>
+      </div>
+
+      <div class="preset-bar">
+        <button class="preset-chip" onclick="presetCasillero('Import2ven')">⚡ Preset Import2ven</button>
+        <button class="preset-chip" onclick="presetCasillero('Oceanika21')">⚡ Preset Oceanika21</button>
+        <button class="preset-chip" onclick="presetCasillero('Liberty')">⚡ Preset Liberty USA</button>
+      </div>
+
+      <div class="grid-3">
+        <div>
+          <label id="lblTarifa">Tarifa ($/kg)</label>
+          <input type="number" id="tarifa" step="0.01" value="18.50" oninput="calcular()" />
+        </div>
+        <div>
+          <label id="lblMinimo">Mínimo (kg)</label>
+          <input type="number" id="minimo" step="0.01" value="1" oninput="calcular()" />
+        </div>
+        <div>
+          <label>Última Milla VE ($)</label>
+          <input type="number" id="ultimaMilla" step="0.01" value="5.00" oninput="calcular()" />
+        </div>
+      </div>
+    </div>
+
+    <!-- PASO 2: FÁBRICA Y ENVÍO INTERNO -->
+    <div class="card">
+      <div class="step-header">
+        <div class="step-title"><span class="step-num">2</span> Fábrica + Envío Interno</div>
+      </div>
+
+      <div class="grid-3">
+        <div>
+          <label>Precio Unit. ($)</label>
+          <input type="number" id="precioUnit" step="0.01" value="2.80" oninput="calcular()" />
+        </div>
+        <div>
+          <label>Unidades</label>
+          <input type="number" id="unidades" step="1" value="24" oninput="calcular()" />
+        </div>
+        <div>
+          <label>Zona de Fábrica</label>
+          <select id="zonaInterna" onchange="aplicarZona()">
+            <option value="0">Envío Gratis ($0)</option>
+            <option value="6">Misma Provincia ($6)</option>
+            <option value="14" selected>Distancia Media ($14)</option>
+            <option value="28">Lejana / Pesada ($28)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid-2 mt-8">
+        <div>
+          <label>Flete Interno Exacto ($)</label>
+          <input type="number" id="envioInterno" step="0.01" value="14.00" oninput="calcular()" />
+        </div>
+        <div>
+          <label>Comisión Pago / App (%)</label>
+          <input type="number" id="comisionPago" step="0.1" value="3.0" oninput="calcular()" />
+        </div>
+      </div>
+    </div>
+
+    <!-- PASO 3: MEDIDAS Y PESO DE LA CAJA -->
+    <div class="card">
+      <div class="step-header">
+        <div class="step-title"><span class="step-num">3</span> Medidas (cm) y Peso de Caja</div>
+      </div>
+
+      <div class="grid-3">
+        <div>
+          <label>Largo (cm)</label>
+          <input type="number" id="largo" step="0.1" value="42" oninput="calcular()" />
+        </div>
+        <div>
+          <label>Ancho (cm)</label>
+          <input type="number" id="ancho" step="0.1" value="32" oninput="calcular()" />
+        </div>
+        <div>
+          <label>Alto (cm)</label>
+          <input type="number" id="alto" step="0.1" value="28" oninput="calcular()" />
+        </div>
+      </div>
+
+      <div class="grid-2 mt-8">
+        <div>
+          <label>Peso Real Caja (kg)</label>
+          <input type="number" id="pesoKg" step="0.01" value="4.80" oninput="calcular()" />
+        </div>
+        <div>
+          <label>Cantidad de Cajas</label>
+          <input type="number" id="numCajas" step="1" value="1" min="1" oninput="calcular()" />
+        </div>
+      </div>
+
+      <div class="meter-box">
+        <div class="meter-labels">
+          <span id="lblReal">Peso Real: 4.80 kg</span>
+          <span id="lblVol" style="color: var(--accent); font-weight: 700;">Volumétrico: 6.27 kg</span>
+        </div>
+        <div class="meter-track">
+          <div class="meter-fill-real" id="barReal" style="width: 45%;"></div>
+          <div class="meter-fill-vol" id="barVol" style="width: 55%;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PASO 4: CAMBIO Y GANANCIA EN VENEZUELA -->
+    <div class="card">
+      <div class="step-header">
+        <div class="step-title"><span class="step-num">4</span> Tasa BCV / USDT y Ganancia</div>
+      </div>
+
+      <div class="grid-3">
+        <div>
+          <label>Tasa BCV (Bs/$)</label>
+          <input type="number" id="tasaBcv" step="0.01" value="46.50" oninput="calcular()" />
+        </div>
+        <div>
+          <label>Brecha USDT (%)</label>
+          <input type="number" id="brechaUsdt" step="0.1" value="0" oninput="calcular()" />
+        </div>
+        <div>
+          <label>Tu Ganancia (%)</label>
+          <input type="number" id="margenGanancia" step="1" value="40" oninput="calcular()" />
+        </div>
+      </div>
+    </div>
+
+    <!-- RESULTADO FINAL -->
+    <div class="result-hero">
+      <div class="hero-top">
+        <span class="hero-label">INVERSIÓN TOTAL PUESTO EN VENEZUELA</span>
+        <span class="badge" id="badgeCobro">Cobra Volumétrico</span>
+      </div>
+      <div class="hero-amount" id="totalUsd">$0.00</div>
+      <div class="hero-sub" id="totalBs">Equivale a Bs. 0,00 (Tasa ajustada)</div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-title">Costo Unitario Final</div>
+          <div class="kpi-val" id="unitCostoUsd">$0.00</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-title">Precio Venta Sugerido</div>
+          <div class="kpi-val gold" id="unitVentaUsd">$0.00</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-title">Ganancia Neta Total</div>
+          <div class="kpi-val mint" id="gananciaTotalUsd">$0.00</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-title">Venta Unitaria en Bs</div>
+          <div class="kpi-val" id="unitVentaBs">Bs. 0,00</div>
+        </div>
+      </div>
+
+      <div class="breakdown">
+        <div class="b-row">
+          <span>Mercancía en fábrica:</span>
+          <strong id="detMercancia">$0.00</strong>
+        </div>
+        <div class="b-row">
+          <span>Envío interno + Comisión pago:</span>
+          <strong id="detOrigenExtra">$0.00</strong>
+        </div>
+        <div class="b-row">
+          <span>Flete Internacional (<span id="detUnidadFact">0 kg</span>):</span>
+          <strong id="detFleteInt">$0.00</strong>
+        </div>
+        <div class="b-row">
+          <span>Entrega nacional (Última milla):</span>
+          <strong id="detUltimaMilla">$0.00</strong>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn-action btn-copy" onclick="copiarResumen()">📋 Copiar Cotización</button>
+        <button class="btn-action btn-reset" onclick="guardarConfig()">💾 Guardar Tarifas</button>
+      </div>
+    </div>
+
+    <div class="footer-note">
+      Herramienta educativa y comercial de <strong>J&amp;V Importaciones</strong>.<br/>
+      Los montos son referenciales según medidas declaradas y tarifas vigentes de cada casillero.
+    </div>
+  </div>
+
+  <div class="toast" id="toast">¡Listo!</div>
+
+  <script>
+    let rutaActual = 'CN_AIR';
+
+    function mostrarToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    function setRuta(ruta, btn) {
+      rutaActual = ruta;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+
+      const lblTarifa = document.getElementById('lblTarifa');
+      const lblMinimo = document.getElementById('lblMinimo');
+      const tarifa = document.getElementById('tarifa');
+      const minimo = document.getElementById('minimo');
+
+      if (ruta === 'CN_AIR') {
+        lblTarifa.textContent = 'Tarifa ($/kg)';
+        lblMinimo.textContent = 'Mínimo (kg)';
+        tarifa.value = 18.50;
+        minimo.value = 1;
+      } else if (ruta === 'CN_SEA') {
+        lblTarifa.textContent = 'Tarifa ($/CBM)';
+        lblMinimo.textContent = 'Mínimo (CBM)';
+        tarifa.value = 850.00;
+        minimo.value = 0.10;
+      } else if (ruta === 'US_AIR') {
+        lblTarifa.textContent = 'Tarifa ($/lb)';
+        lblMinimo.textContent = 'Mínimo (lb)';
+        tarifa.value = 6.50;
+        minimo.value = 1;
+      } else if (ruta === 'US_SEA') {
+        lblTarifa.textContent = 'Tarifa ($/ft³)';
+        lblMinimo.textContent = 'Mínimo (ft³)';
+        tarifa.value = 22.00;
+        minimo.value = 1;
+      }
+      calcular();
+    }
+
+    function presetCasillero(nombre) {
+      const tabs = document.querySelectorAll('.tab-btn');
+      if (nombre === 'Import2ven') {
+        if (rutaActual.startsWith('US')) setRuta('CN_SEA', tabs[1]);
+        document.getElementById('tarifa').value = rutaActual === 'CN_AIR' ? 18.50 : 840.00;
+        document.getElementById('minimo').value = rutaActual === 'CN_AIR' ? 1 : 0.10;
+        document.getElementById('ultimaMilla').value = 5.00;
+      } else if (nombre === 'Oceanika21') {
+        if (rutaActual.startsWith('US')) setRuta('CN_AIR', tabs[0]);
+        document.getElementById('tarifa').value = rutaActual === 'CN_AIR' ? 19.00 : 860.00;
+        document.getElementById('minimo').value = rutaActual === 'CN_AIR' ? 1 : 0.10;
+        document.getElementById('ultimaMilla').value = 5.00;
+      } else if (nombre === 'Liberty') {
+        setRuta('US_AIR', tabs[2]);
+        document.getElementById('tarifa').value = 6.80;
+        document.getElementById('minimo').value = 1;
+        document.getElementById('ultimaMilla').value = 4.00;
+        document.getElementById('zonaInterna').value = "0";
+        document.getElementById('envioInterno').value = "0.00";
+      }
+      calcular();
+      mostrarToast(`Tarifa base ${nombre} cargada`);
+    }
+
+    function aplicarZona() {
+      const val = parseFloat(document.getElementById('zonaInterna').value) || 0;
+      document.getElementById('envioInterno').value = val.toFixed(2);
+      calcular();
+    }
+
+    function calcular() {
+      const tarifa = parseFloat(document.getElementById('tarifa').value) || 0;
+      const minimo = parseFloat(document.getElementById('minimo').value) || 0;
+      const ultimaMilla = parseFloat(document.getElementById('ultimaMilla').value) || 0;
+
+      const precioUnit = parseFloat(document.getElementById('precioUnit').value) || 0;
+      const unidades = Math.max(1, parseFloat(document.getElementById('unidades').value) || 1);
+      const envioInterno = parseFloat(document.getElementById('envioInterno').value) || 0;
+      const comisionPago = parseFloat(document.getElementById('comisionPago').value) || 0;
+
+      const largo = parseFloat(document.getElementById('largo').value) || 0;
+      const ancho = parseFloat(document.getElementById('ancho').value) || 0;
+      const alto = parseFloat(document.getElementById('alto').value) || 0;
+      const pesoKgCaja = parseFloat(document.getElementById('pesoKg').value) || 0;
+      const numCajas = Math.max(1, parseFloat(document.getElementById('numCajas').value) || 1);
+
+      const tasaBcv = parseFloat(document.getElementById('tasaBcv').value) || 0;
+      const brechaUsdt = parseFloat(document.getElementById(
