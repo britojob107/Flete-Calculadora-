@@ -11,7 +11,7 @@
       --card: #131c31;
       --card-elevated: #19243d;
       --accent: #f59e0b;
-      --accent-glow: rgba(245, 158, 11, 0.22);
+      --accent-glow: rgba(245, 158, 11, 0.25);
       --accent-dark: #b45309;
       --green: #10b981;
       --green-soft: rgba(16, 185, 129, 0.14);
@@ -53,7 +53,7 @@
     }
     .step-header {
       display: flex; align-items: center; justify-content: space-between;
-      margin-bottom: 10px;
+      margin-bottom: 10px; gap: 8px;
     }
     .step-title {
       display: flex; align-items: center; gap: 8px;
@@ -65,12 +65,17 @@
       border-radius: 6px; display: inline-flex; align-items: center; justify-content: center;
       font-size: 0.75rem; font-weight: 900;
     }
+    .btn-mini-sync {
+      background: var(--card-elevated); color: var(--blue);
+      border: 1px solid var(--border); border-radius: 8px;
+      padding: 5px 9px; font-size: 0.72rem; font-weight: 700; cursor: pointer;
+    }
+    .btn-mini-sync:hover { border-color: var(--blue); }
 
     /* Grids & Inputs */
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
     .mt-8 { margin-top: 8px; }
-    .mt-10 { margin-top: 10px; }
 
     label { display: block; font-size: 0.75rem; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
     input, select {
@@ -82,6 +87,14 @@
       outline: none; border-color: var(--accent);
       box-shadow: 0 0 0 3px var(--accent-glow);
     }
+
+    .rate-pill-info {
+      margin-top: 8px; padding: 8px 10px; border-radius: 9px;
+      background: rgba(11, 17, 32, 0.7); border: 1px dashed var(--border);
+      font-size: 0.74rem; color: var(--muted); display: flex;
+      justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;
+    }
+    .rate-pill-info strong { color: var(--blue); }
 
     /* Route Tabs */
     .route-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-bottom: 10px; }
@@ -118,12 +131,42 @@
     .meter-fill-real { background: var(--blue); height: 100%; transition: width 0.3s; }
     .meter-fill-vol { background: var(--accent); height: 100%; transition: width 0.3s; }
 
+    /* Big Calculate Button */
+    .btn-calculate-main {
+      width: 100%;
+      padding: 15px 16px;
+      margin: 4px 0 14px;
+      border-radius: 14px;
+      border: none;
+      background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+      color: #0b1120;
+      font-size: 1.05rem;
+      font-weight: 900;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(245, 158, 11, 0.38);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.15s, box-shadow 0.2s;
+    }
+    .btn-calculate-main:active {
+      transform: scale(0.98);
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.28);
+    }
+
     /* Results Dashboard */
     .result-hero {
       background: linear-gradient(155deg, #064e3b 0%, #0f172a 75%);
       border: 1.5px solid var(--green); border-radius: 16px; padding: 16px;
       box-shadow: 0 12px 30px rgba(16, 185, 129, 0.16);
       margin-bottom: 12px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .result-hero.pulse {
+      box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.45), 0 12px 30px rgba(16, 185, 129, 0.3);
     }
     .hero-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .hero-label { font-size: 0.76rem; font-weight: 800; color: #a7f3d0; letter-spacing: 0.5px; }
@@ -199,30 +242,30 @@
       </div>
 
       <div class="route-tabs">
-        <button class="tab-btn active" onclick="setRuta('CN_AIR', this)">🇨🇳 China Aéreo</button>
-        <button class="tab-btn" onclick="setRuta('CN_SEA', this)">🇨🇳 China Marítimo</button>
-        <button class="tab-btn" onclick="setRuta('US_AIR', this)">🇺🇸 USA Aéreo (SHEIN)</button>
-        <button class="tab-btn" onclick="setRuta('US_SEA', this)">🇺🇸 USA Marítimo</button>
+        <button type="button" class="tab-btn active" onclick="setRuta('CN_AIR', this)">🇨🇳 China Aéreo</button>
+        <button type="button" class="tab-btn" onclick="setRuta('CN_SEA', this)">🇨🇳 China Marítimo</button>
+        <button type="button" class="tab-btn" onclick="setRuta('US_AIR', this)">🇺🇸 USA Aéreo (SHEIN)</button>
+        <button type="button" class="tab-btn" onclick="setRuta('US_SEA', this)">🇺🇸 USA Marítimo</button>
       </div>
 
       <div class="preset-bar">
-        <button class="preset-chip" onclick="presetCasillero('Import2ven')">⚡ Preset Import2ven</button>
-        <button class="preset-chip" onclick="presetCasillero('Oceanika21')">⚡ Preset Oceanika21</button>
-        <button class="preset-chip" onclick="presetCasillero('Liberty')">⚡ Preset Liberty USA</button>
+        <button type="button" class="preset-chip" onclick="presetCasillero('Import2ven')">⚡ Preset Import2ven</button>
+        <button type="button" class="preset-chip" onclick="presetCasillero('Oceanika21')">⚡ Preset Oceanika21</button>
+        <button type="button" class="preset-chip" onclick="presetCasillero('Liberty')">⚡ Preset Liberty USA</button>
       </div>
 
       <div class="grid-3">
         <div>
           <label id="lblTarifa">Tarifa ($/kg)</label>
-          <input type="number" id="tarifa" step="0.01" value="18.50" oninput="calcular()" />
+          <input type="number" id="tarifa" step="0.01" value="18.50" oninput="calcular()" onchange="calcular()" />
         </div>
         <div>
           <label id="lblMinimo">Mínimo (kg)</label>
-          <input type="number" id="minimo" step="0.01" value="1" oninput="calcular()" />
+          <input type="number" id="minimo" step="0.01" value="1" oninput="calcular()" onchange="calcular()" />
         </div>
         <div>
           <label>Última Milla VE ($)</label>
-          <input type="number" id="ultimaMilla" step="0.01" value="5.00" oninput="calcular()" />
+          <input type="number" id="ultimaMilla" step="0.01" value="0.00" oninput="calcular()" onchange="calcular()" />
         </div>
       </div>
     </div>
@@ -236,11 +279,11 @@
       <div class="grid-3">
         <div>
           <label>Precio Unit. ($)</label>
-          <input type="number" id="precioUnit" step="0.01" value="2.80" oninput="calcular()" />
+          <input type="number" id="precioUnit" step="0.01" value="2.80" oninput="calcular()" onchange="calcular()" />
         </div>
         <div>
           <label>Unidades</label>
-          <input type="number" id="unidades" step="1" value="24" oninput="calcular()" />
+          <input type="number" id="unidades" step="1" value="24" oninput="calcular()" onchange="calcular()" />
         </div>
         <div>
           <label>Zona de Fábrica</label>
@@ -256,11 +299,11 @@
       <div class="grid-2 mt-8">
         <div>
           <label>Flete Interno Exacto ($)</label>
-          <input type="number" id="envioInterno" step="0.01" value="14.00" oninput="calcular()" />
+          <input type="number" id="envioInterno" step="0.01" value="14.00" oninput="calcular()" onchange="calcular()" />
         </div>
         <div>
           <label>Comisión Pago / App (%)</label>
-          <input type="number" id="comisionPago" step="0.1" value="3.0" oninput="calcular()" />
+          <input type="number" id="comisionPago" step="0.1" value="3.0" oninput="calcular()" onchange="calcular()" />
         </div>
       </div>
     </div>
@@ -274,26 +317,26 @@
       <div class="grid-3">
         <div>
           <label>Largo (cm)</label>
-          <input type="number" id="largo" step="0.1" value="42" oninput="calcular()" />
+          <input type="number" id="largo" step="0.1" value="42" oninput="calcular()" onchange="calcular()" />
         </div>
         <div>
           <label>Ancho (cm)</label>
-          <input type="number" id="ancho" step="0.1" value="32" oninput="calcular()" />
+          <input type="number" id="ancho" step="0.1" value="32" oninput="calcular()" onchange="calcular()" />
         </div>
         <div>
           <label>Alto (cm)</label>
-          <input type="number" id="alto" step="0.1" value="28" oninput="calcular()" />
+          <input type="number" id="alto" step="0.1" value="28" oninput="calcular()" onchange="calcular()" />
         </div>
       </div>
 
       <div class="grid-2 mt-8">
         <div>
           <label>Peso Real Caja (kg)</label>
-          <input type="number" id="pesoKg" step="0.01" value="4.80" oninput="calcular()" />
+          <input type="number" id="pesoKg" step="0.01" value="4.80" oninput="calcular()" onchange="calcular()" />
         </div>
         <div>
           <label>Cantidad de Cajas</label>
-          <input type="number" id="numCajas" step="1" value="1" min="1" oninput="calcular()" />
+          <input type="number" id="numCajas" step="1" value="1" min="1" oninput="calcular()" onchange="calcular()" />
         </div>
       </div>
 
@@ -309,53 +352,64 @@
       </div>
     </div>
 
-    <!-- PASO 4: CAMBIO Y GANANCIA EN VENEZUELA -->
+    <!-- PASO 4: TASA USDT (COMPRA), TASA BCV (VENTA BS) Y GANANCIA -->
     <div class="card">
       <div class="step-header">
-        <div class="step-title"><span class="step-num">4</span> Tasa BCV / USDT y Ganancia</div>
+        <div class="step-title"><span class="step-num">4</span> USDT (Compra), BCV (Bs) y Ganancia</div>
+        <button type="button" class="btn-mini-sync" onclick="syncTasasHoy()">🔄 Tasas 27 Nov</button>
       </div>
 
       <div class="grid-3">
         <div>
+          <label>Tasa USDT (Bs/USDT)</label>
+          <input type="number" id="tasaUsdt" step="0.01" value="1094.25" oninput="calcular()" onchange="calcular()" />
+        </div>
+        <div>
           <label>Tasa BCV (Bs/$)</label>
-          <input type="number" id="tasaBcv" step="0.01" value="46.50" oninput="calcular()" />
+          <input type="number" id="tasaBcv" step="0.01" value="926.36" oninput="calcular()" onchange="calcular()" />
         </div>
         <div>
-          <label>Brecha USDT (%)</label>
-          <input type="number" id="brechaUsdt" step="0.1" value="0" oninput="calcular()" />
+          <label>Margen Ganancia (%)</label>
+          <input type="number" id="margenGanancia" step="1" value="40" oninput="calcular()" onchange="calcular()" />
         </div>
-        <div>
-          <label>Tu Ganancia (%)</label>
-          <input type="number" id="margenGanancia" step="1" value="40" oninput="calcular()" />
-        </div>
+      </div>
+
+      <div class="rate-pill-info">
+        <span>Ref. 27/11/2026: <strong>USDT ~1.094,25 Bs</strong> • <strong>BCV 926,36 Bs</strong></span>
+        <span id="lblFactorUsdtBcv">Factor USDT/BCV: <strong>1.18x</strong></span>
       </div>
     </div>
 
+    <!-- BOTÓN PRINCIPAL DE CALCULAR -->
+    <button type="button" class="btn-calculate-main" onclick="calcularConEfecto()">
+      🧮 Calcular Costo Final Ahora
+    </button>
+
     <!-- RESULTADO FINAL -->
-    <div class="result-hero">
+    <div class="result-hero" id="resultHero">
       <div class="hero-top">
         <span class="hero-label">INVERSIÓN TOTAL PUESTO EN VENEZUELA</span>
         <span class="badge" id="badgeCobro">Cobra Volumétrico</span>
       </div>
       <div class="hero-amount" id="totalUsd">$0.00</div>
-      <div class="hero-sub" id="totalBs">Equivale a Bs. 0,00 (Tasa ajustada)</div>
+      <div class="hero-sub" id="totalBs">Costo en Bs (BCV): Bs. 0,00</div>
 
       <div class="kpi-grid">
         <div class="kpi-card">
-          <div class="kpi-title">Costo Unitario Final</div>
+          <div class="kpi-title">Costo Unitario Final ($)</div>
           <div class="kpi-val" id="unitCostoUsd">$0.00</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-title">Precio Venta Sugerido</div>
-          <div class="kpi-val gold" id="unitVentaUsd">$0.00</div>
+          <div class="kpi-title">Costo Unitario (Bs BCV)</div>
+          <div class="kpi-val" id="unitCostoBs">Bs. 0,00</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-title">Ganancia Neta Total</div>
-          <div class="kpi-val mint" id="gananciaTotalUsd">$0.00</div>
+          <div class="kpi-title">Precio Venta (Bs BCV)</div>
+          <div class="kpi-val gold" id="unitVentaBs">Bs. 0,00</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-title">Venta Unitaria en Bs</div>
-          <div class="kpi-val" id="unitVentaBs">Bs. 0,00</div>
+          <div class="kpi-title">Ganancia Neta (Bs BCV)</div>
+          <div class="kpi-val mint" id="gananciaTotalBs">+Bs. 0,00</div>
         </div>
       </div>
 
@@ -376,17 +430,25 @@
           <span>Entrega nacional (Última milla):</span>
           <strong id="detUltimaMilla">$0.00</strong>
         </div>
+        <div class="b-row">
+          <span>Compra estimada en USDT (Bs):</span>
+          <strong id="detCompraUsdtBs">Bs. 0,00</strong>
+        </div>
+        <div class="b-row">
+          <span>Precio venta unitario ref. ($):</span>
+          <strong id="detVentaUnitUsd">$0.00</strong>
+        </div>
       </div>
 
       <div class="btn-row">
-        <button class="btn-action btn-copy" onclick="copiarResumen()">📋 Copiar Cotización</button>
-        <button class="btn-action btn-reset" onclick="guardarConfig()">💾 Guardar Tarifas</button>
+        <button type="button" class="btn-action btn-copy" onclick="copiarResumen()">📋 Copiar Cotización</button>
+        <button type="button" class="btn-action btn-reset" onclick="guardarConfig()">💾 Guardar Tasas</button>
       </div>
     </div>
 
     <div class="footer-note">
       Herramienta educativa y comercial de <strong>J&amp;V Importaciones</strong>.<br/>
-      Los montos son referenciales según medidas declaradas y tarifas vigentes de cada casillero.
+      Tasas iniciales de referencia al 27/11/2026 (BCV 926,36 Bs/$ • USDT ~1.094,25 Bs). Ajusta según tu operación del día.
     </div>
   </div>
 
@@ -394,12 +456,21 @@
 
   <script>
     let rutaActual = 'CN_AIR';
+    const TASA_BCV_HOY = 926.36;
+    const TASA_USDT_HOY = 1094.25;
 
     function mostrarToast(msg) {
       const t = document.getElementById('toast');
       t.textContent = msg;
       t.classList.add('show');
       setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    function syncTasasHoy() {
+      document.getElementById('tasaUsdt').value = TASA_USDT_HOY.toFixed(2);
+      document.getElementById('tasaBcv').value = TASA_BCV_HOY.toFixed(2);
+      calcular();
+      mostrarToast('Tasas del 27/11/2026 cargadas');
     }
 
     function setRuta(ruta, btn) {
@@ -417,70 +488,4 @@
         lblMinimo.textContent = 'Mínimo (kg)';
         tarifa.value = 18.50;
         minimo.value = 1;
-      } else if (ruta === 'CN_SEA') {
-        lblTarifa.textContent = 'Tarifa ($/CBM)';
-        lblMinimo.textContent = 'Mínimo (CBM)';
-        tarifa.value = 850.00;
-        minimo.value = 0.10;
-      } else if (ruta === 'US_AIR') {
-        lblTarifa.textContent = 'Tarifa ($/lb)';
-        lblMinimo.textContent = 'Mínimo (lb)';
-        tarifa.value = 6.50;
-        minimo.value = 1;
-      } else if (ruta === 'US_SEA') {
-        lblTarifa.textContent = 'Tarifa ($/ft³)';
-        lblMinimo.textContent = 'Mínimo (ft³)';
-        tarifa.value = 22.00;
-        minimo.value = 1;
-      }
-      calcular();
-    }
-
-    function presetCasillero(nombre) {
-      const tabs = document.querySelectorAll('.tab-btn');
-      if (nombre === 'Import2ven') {
-        if (rutaActual.startsWith('US')) setRuta('CN_SEA', tabs[1]);
-        document.getElementById('tarifa').value = rutaActual === 'CN_AIR' ? 18.50 : 840.00;
-        document.getElementById('minimo').value = rutaActual === 'CN_AIR' ? 1 : 0.10;
-        document.getElementById('ultimaMilla').value = 5.00;
-      } else if (nombre === 'Oceanika21') {
-        if (rutaActual.startsWith('US')) setRuta('CN_AIR', tabs[0]);
-        document.getElementById('tarifa').value = rutaActual === 'CN_AIR' ? 19.00 : 860.00;
-        document.getElementById('minimo').value = rutaActual === 'CN_AIR' ? 1 : 0.10;
-        document.getElementById('ultimaMilla').value = 5.00;
-      } else if (nombre === 'Liberty') {
-        setRuta('US_AIR', tabs[2]);
-        document.getElementById('tarifa').value = 6.80;
-        document.getElementById('minimo').value = 1;
-        document.getElementById('ultimaMilla').value = 4.00;
-        document.getElementById('zonaInterna').value = "0";
-        document.getElementById('envioInterno').value = "0.00";
-      }
-      calcular();
-      mostrarToast(`Tarifa base ${nombre} cargada`);
-    }
-
-    function aplicarZona() {
-      const val = parseFloat(document.getElementById('zonaInterna').value) || 0;
-      document.getElementById('envioInterno').value = val.toFixed(2);
-      calcular();
-    }
-
-    function calcular() {
-      const tarifa = parseFloat(document.getElementById('tarifa').value) || 0;
-      const minimo = parseFloat(document.getElementById('minimo').value) || 0;
-      const ultimaMilla = parseFloat(document.getElementById('ultimaMilla').value) || 0;
-
-      const precioUnit = parseFloat(document.getElementById('precioUnit').value) || 0;
-      const unidades = Math.max(1, parseFloat(document.getElementById('unidades').value) || 1);
-      const envioInterno = parseFloat(document.getElementById('envioInterno').value) || 0;
-      const comisionPago = parseFloat(document.getElementById('comisionPago').value) || 0;
-
-      const largo = parseFloat(document.getElementById('largo').value) || 0;
-      const ancho = parseFloat(document.getElementById('ancho').value) || 0;
-      const alto = parseFloat(document.getElementById('alto').value) || 0;
-      const pesoKgCaja = parseFloat(document.getElementById('pesoKg').value) || 0;
-      const numCajas = Math.max(1, parseFloat(document.getElementById('numCajas').value) || 1);
-
-      const tasaBcv = parseFloat(document.getElementById('tasaBcv').value) || 0;
-      const brechaUsdt = parseFloat(document.getElementById(
+      } else if (ruta === 'CN_SEA'
